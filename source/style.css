@@ -14,8 +14,11 @@ svg{width:1.34em;height:1.34em;stroke:currentColor;stroke-width:1.45;fill:none;s
 .symbols{position:absolute;height:0;width:0}
 #story{height:490svh}
 .stage{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:#f6dad4;--tint:#f3c9cb}
-.light,.grain,.petals,.near,canvas,.title,.poster,.bloom,.shadow,.arrangement{position:absolute;pointer-events:none;user-select:none}
-.light{inset:0;background:radial-gradient(ellipse 58% 84% at 52% 45%,#fffaf1 0%,#fff5edbf 42%,transparent 92%),linear-gradient(124deg,#ffffff5e,transparent 26%,#ffefe8a8 74%,#ffffff16),linear-gradient(26deg,var(--tint) 1%,transparent 52%,var(--tint) 95%)}
+.hero-bg,.light,.grain,.petals,.near,canvas,.title,.poster,.bloom,.shadow,.arrangement{position:absolute;pointer-events:none;user-select:none}
+.hero-bg{inset:0;will-change:opacity,transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 78% at 52% 45%,#fff8f242 0%,#f5d6d422 52%,#e7bac038 100%),linear-gradient(180deg,#fff3ee55 0%,transparent 34%,#501a2810 100%)}
+.light{inset:0;opacity:0;background:radial-gradient(ellipse 58% 84% at 52% 45%,#fffaf1 0%,#fff5edbf 42%,transparent 92%),linear-gradient(124deg,#ffffff5e,transparent 26%,#ffefe8a8 74%,#ffffff16),linear-gradient(26deg,var(--tint) 1%,transparent 52%,var(--tint) 95%)}
 .grain{inset:0;opacity:.048;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 175 175' width='175' height='175' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.9' d='M0 0h175v175H0z'/%3E%3C/svg%3E")}
 header,footer{position:absolute;right:var(--pad);left:var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:6;pointer-events:none}
 header button,header nav,footer button{pointer-events:auto}
@@ -49,7 +52,7 @@ header{animation:appear .82s ease-out both}
 .is-3d .poster{opacity:0}
 .no-3d canvas{visibility:hidden;transition:none}
 .no-3d .poster{opacity:1;transition:none}
-html:not(.is-3d) .turn,.no-3d .spray{display:none}
+html:not(.is-3d) .turn{display:none}
 .petals,.near{perspective:1100px}
 @keyframes drift{from{translate:-2% -4%;rotate:-2deg}to{translate:4% 5%;rotate:4deg}}
 .petal:nth-child(odd){animation:drift 5.9s infinite -2.7s alternate ease-in-out}

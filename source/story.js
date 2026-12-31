@@ -1,7 +1,7 @@
 import * as THREE from './assets/three.js';
 import { createStage, curve } from './assets/stage.js';
 import { makeFlacon } from './assets/flacon.js';
-import { shopping, music } from './controls.js';
+import { shopping, music, playSpraySound } from './controls.js';
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,8 +11,8 @@ const vertical=()=>portrait.matches&&!landscape.matches;
 const {PI,sin,cos,min}=Math, stops=[0,.315,.643,1];
 const panels=all('[data-panel]'), canvas=$('#scene'), shadow=$('.shadow'), turn=$('.turn'), fallback=$('.poster');
 const clamp=gsap.utils.clamp(0,1), midNotes=curve([[0,0],[.49,0],[.59,1],[.72,1],[.82,0],[1,0]]);
-const state={p:0,spin:0,tilt:0,pulse:0,size:1};
-let stage,flacon,chapter=0,drag=null,note=0,positioning;
+const state={p:0,spin:0,tilt:0,pulse:0,size:1,tempCap:0};
+let stage,flacon,chapter=0,drag=null,note=0,positioning,sprayArmed=true,tempCapTimer=null;
 gsap.registerPlugin(ScrollTrigger,ScrollToPlugin);
 ScrollTrigger.config({ignoreMobileResize:true});
 const still=()=>motion.matches;
@@ -152,9 +152,17 @@ function sync(){
     gsap.to(state,{spin:Math.round(state.spin/(PI*2))*PI*2,duration:still()?0:.42,onUpdate:invalidate,overwrite:'auto'});
   }
   const blend=midNotes(p);
-  $('.light').style.opacity=1-blend*[.2,.35,.55][note];
+  $('.light').style.opacity=(1-blend*[.2,.35,.55][note])*clamp((p-.06)/.14);
   if(!blend) surface.style.backgroundColor='';
   else if(!surface.style.backgroundColor)surface.style.backgroundColor=['#fff5ce','#ffc5cc','#ffbd6e'][note];
+  if(p>=.27&&p<=.44){
+    if(sprayArmed){
+      sprayArmed=false;
+      triggerSpray(true);
+    }
+  }else if(p<.20||p>.50){
+    sprayArmed=true;
+  }
   gsap.set('.progress i',{scaleX:.25+p*.75});
   setFrame(surface.clientWidth,surface.clientHeight);
 }
@@ -162,6 +170,7 @@ function buildStory(){
   const tl=gsap.timeline({defaults:{ease:'none'},onUpdate:sync,
     scrollTrigger:{trigger:'#story',start:'top top',end:'bottom bottom',scrub:still()?true:.42,invalidateOnRefresh:true}});
   tl.to(state,{p:1,duration:1},0);
+  tl.to('.hero-bg',{autoAlpha:0,scale:1.04,duration:.16},.04);
   tl.to('.title span:first-child',{xPercent:-53,autoAlpha:0,duration:.126},0)
     .to('.title span:last-child',{xPercent:53,autoAlpha:0,duration:.126},0)
     .to('.intro',{autoAlpha:0,y:-35,duration:.119},.007);
@@ -181,7 +190,7 @@ function buildStory(){
 let story=buildStory();
 motion.addEventListener('change',()=>{
   const p=state.p;story.scrollTrigger.kill();story.kill();state.p=0;
-  gsap.set('.title span,.intro',{clearProps:'all'});story=buildStory();story.progress(p);
+  gsap.set('.title span,.intro,.hero-bg',{clearProps:'all'});story=buildStory();story.progress(p);
 });
 new ResizeObserver(sync).observe(surface);
 
@@ -204,15 +213,24 @@ shopping((ml)=>{
 music();
 
 const spray=$('.spray');
-spray.onclick=()=>{
+function triggerSpray(fromScroll=false){
+  playSpraySound();
+  clearTimeout(tempCapTimer);
+  if(pose.open(state.p)<.5){
+    gsap.to(state,{tempCap:1,duration:still()?0:.25,ease:'power2.out',overwrite:'auto',onUpdate:invalidate});
+    tempCapTimer=setTimeout(()=>{
+      gsap.to(state,{tempCap:0,duration:still()?0:.45,ease:'power2.inOut',overwrite:'auto',onUpdate:invalidate});
+    },1550);
+  }
   gsap.killTweensOf(state,'pulse');
-  if(!still())gsap.to(state,{spin:Math.round(state.spin/(2*PI))*2*PI,duration:.25,overwrite:'auto',onUpdate:invalidate});
+  if(!still()&&!fromScroll)gsap.to(state,{spin:Math.round(state.spin/(2*PI))*2*PI,duration:.25,overwrite:'auto',onUpdate:invalidate});
   gsap.fromTo(state,{pulse:.001},{pulse:1,duration:still()?.01:1.45,ease:'none',onUpdate:invalidate});
-  if(still()){
+  if(still()&&!fromScroll){
     spray.firstElementChild.textContent='ورد دمشقي وعنبر';
     setTimeout(()=>spray.firstElementChild.textContent='جرّب الرشّة',1600);
   }
-};
+}
+spray.onclick=()=>triggerSpray(false);
 
 async function mount(){
   await Promise.all([document.fonts.load('500 100px Couture','ROSÉ'),document.fonts.ready]);
@@ -241,13 +259,13 @@ async function mount(){
       flacon.root.position.set((x-width/2)*unit,(height/2-y)*unit,0);
       const lean=reduced?0:pointer.x*.088;
       flacon.root.rotation.set(pose.pitch(p)+state.tilt+(reduced?0:pointer.y*.046),pose.yaw(p)+lean+state.spin,pose.roll(p),'ZXY');
-      const opening=pose.open(p);
+      const opening=Math.max(pose.open(p),state.tempCap);
       flacon.cap.position.y=opening*1.59;
       flacon.cap.rotation.y=opening*1.6;
       flacon.pump.position.y=state.pulse<.26?-.074*sin(state.pulse*PI/.26):0;
       flacon.refresh(-sin(pose.roll(p))*.26);
       const puff=state.pulse;
-      mist.visible=puff>0&&puff<1&&chapter===1;
+      mist.visible=puff>0&&puff<1;
       if(mist.visible){
         flacon.outlet.getWorldPosition(pos);mist.position.copy(pos);
         mist.scale.setScalar((1-(1-puff)**3)*min(4.8,width*unit*.43));
