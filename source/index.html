@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9e9e2">
+  <meta name="description" content="اكتشف روزيه من لوميا. عطر يفتتحه البرغموت، في قلبه الورد الدمشقي وتختتمه لمسة من العنبر.">
+  <title>روزيه من لوميا | LUMÉA — ROSÉ</title>
+  <link rel="icon" href="assets/flower.svg">
+  <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="assets/three.js">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="assets/ScrollTrigger.min.js"></script>
+  <script defer src="assets/ScrollToPlugin.min.js"></script>
+  <script type="module" src="story.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.8 7.5h14.4l1.3 13.8h-17zM8.6 9.6V6a3.4 3.4 0 016.8 0v3.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+    <symbol id="turn" viewBox="0 0 36 24"><path d="M23 6c6 .8 11 3 11 6.7 0 4.9-9.3 7-16 7s-16-2.1-16-7C2 8.4 10 5 18 5m-4-4 4.5 4L14 9"/></symbol>
+    <symbol id="spray" viewBox="0 0 28 20"><path d="M3 10h1m5-3h1m-1 6h1m5-9h1m-1 6h1m-1 6h1m6-15h1m-1 6h1m-1 6h1m-1 6h1" stroke-width="1.9"/></symbol>
+  </defs></svg>
+  <main id="story">
+    <div class="stage">
+      <div class="light" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <h1 class="title" lang="fr" dir="ltr" aria-label="ROSÉ"><span>RO</span><span>SÉ</span></h1>
+      <div class="petals" aria-hidden="true"></div>
+      <img class="bloom" src="assets/damask.webp" alt="">
+      <div class="shadow"></div>
+      <img class="poster" src="assets/flacon.webp" alt="">
+      <canvas id="scene" aria-label="زجاجة روزيه ثلاثية الأبعاد" role="img"></canvas>
+      <div class="near" aria-hidden="true"></div>
+      <button class="turn" title="تدوير الزجاجة" aria-label="تدوير الزجاجة ٣٦٠ درجة"><svg><use href="#turn"/></svg><span dir="ltr">360°</span></button>
+      <header>
+        <button class="brand" aria-label="لوميا، العودة للبداية" data-stop="0"><img src="assets/flower.svg" alt=""><span>LUMÉA</span></button>
+        <nav aria-label="تصفّح العطر" id="chapters">
+          <button data-stop="0" aria-current="true">العطر</button>
+          <button data-stop="1">الحكاية</button>
+          <button data-stop="2">النوتات العطرية</button>
+          <button data-stop="3">الأحجام</button>
+        </nav>
+        <div class="actions">
+          <button class="shop" data-stop="3"><svg><use href="#bag"/></svg><span>تسوّق الآن</span></button>
+          <button class="cart" aria-label="حقيبة التسوّق" hidden><svg><use href="#bag"/></svg><b>0</b></button>
+          <button class="menu" aria-controls="chapters" aria-expanded="false" aria-label="القائمة"><i></i><i></i></button>
+        </div>
+      </header>
+      <section class="intro" data-panel="0" aria-label="روزيه">
+        <h2>روزيه</h2>
+        <p>وردٌ دمشقيّ بلمسة عنبر دافئة.</p>
+      </section>
+      <section class="history copy" data-panel="1" inert>
+        <div class="eyebrow" dir="ltr" lang="fr">L’histoire</div>
+        <h2>ورد المساء</h2>
+        <p>في فناء بيتٍ دمشقي، يبرد الهواء وتفوح رائحة الورد بعد سقاية المساء. من هذه اللحظة وُلد روزيه.</p>
+        <button class="spray line-button"><span>جرّب الرشّة</span><svg><use href="#spray"/></svg></button>
+      </section>
+      <section class="notes copy" data-panel="2" inert>
+        <div class="eyebrow" dir="ltr" lang="fr">Les notes</div>
+        <h2>طبقات العطر</h2>
+        <div class="note-list">
+          <button aria-pressed="true" data-note="0"><span>المقدّمة</span><strong>البرغموت</strong><i></i></button>
+          <button aria-pressed="false" data-note="1"><span>القلب</span><strong>الورد الدمشقي</strong><i></i></button>
+          <button aria-pressed="false" data-note="2"><span>القاعدة</span><strong>العنبر</strong><i></i></button>
+        </div>
+        <p class="note-info" aria-live="polite">يفتتح البرغموت العطر بنفحة حمضية منعشة.</p>
+      </section>
+      <div class="arrangement" aria-hidden="true">
+        <img src="assets/bergamot.webp" alt="">
+        <img src="assets/damask.webp" alt="">
+        <img src="assets/amber.webp" alt="">
+      </div>
+      <section class="order copy" data-panel="3" inert>
+        <div class="eyebrow" dir="ltr" lang="fr">Eau de parfum</div>
+        <h2 dir="ltr" lang="fr">ROSÉ</h2>
+        <p>روزيه من لوميا</p>
+        <div class="sizes" role="group" aria-label="حجم الزجاجة">
+          <button data-size="50" aria-pressed="false">50 مل</button>
+          <button data-size="100" aria-pressed="true">100 مل</button>
+        </div>
+        <button class="add"><span>أضف للحقيبة</span><span class="price">89 د.أ</span></button>
+        <small>تجربة تسوّق تجريبية، بدون دفع أو طلب فعلي.</small>
+      </section>
+      <footer>
+        <button class="audio" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى">
+          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>تشغيل الصوت</span>
+        </button>
+        <button class="next"><span>مرّر للاكتشاف</span><svg><use href="#arrow"/></svg></button>
+        <div class="progress" dir="ltr" aria-hidden="true"><span>01</span><div><i></i></div>04</div>
+      </footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="bag-title">
+    <div class="bag-head"><h2 id="bag-title">حقيبة التسوّق</h2><button aria-label="إغلاق" class="dismiss"><svg><use href="#close"/></svg></button></div>
+    <div class="items"></div>
+    <div class="summary"><div><span>المجموع</span><strong></strong></div>
+    <button class="continue">متابعة الاستكشاف</button>
+    <small>هذه معاينة فقط. لا يتم إرسال طلبات أو تحصيل مبالغ.</small></div>
+  </dialog>
+</body>
+</html>
